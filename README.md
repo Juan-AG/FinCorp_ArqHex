@@ -119,22 +119,13 @@ Evita contaminar el dominio con lógica web
 
 POST /api/v1/credits
 
-curl -X POST http://localhost:8080/api/v1/credits \
--H "Content-Type: application/json" \
--d '{
-  "employeeId": "123",
-  "employeeName": "Juan",
-  "requestedAmount": 1000,
-  "baseSalary": 5000
-}'
+curl -X POST http://localhost:8080/swagger-ui/index.html#/credit-controller/create
 
-
-
-📌 Obtener crédito por ID
-
-GET /api/v1/credits/{id}
-
-curl http://localhost:8080/api/v1/credits/1
+{
+  "employeeName": "Juan Luis",
+  "salary": 1000,
+  "amount": 200
+}
 
 
 
@@ -142,28 +133,30 @@ curl http://localhost:8080/api/v1/credits/1
 
 GET /api/v1/credits
 
-curl http://localhost:8080/api/v1/credits
+http://localhost:8080/swagger-ui/index.html#/credit-controller/getAll
 
 
-📌 Filtrar por estado
-
-GET /api/v1/credits?status=APROBADO
-
-curl "http://localhost:8080/api/v1/credits?status=APROBADO"
 
 
-📌 Filtrar por empleado
+📌 Actualizar por empleado
 
 GET /api/v1/credits?employeeId=123
 
-curl "http://localhost:8080/api/v1/credits?employeeId=123"
+curl http://localhost:8080/swagger-ui/index.html#/credit-controller/update
+
+
+{
+  "employeeName": "Juan Luis Arias",
+  "salary": 1000,
+  "amount": 500
+}
 
 
 📌 Eliminar crédito
 
 DELETE /api/v1/credits/{id}
 
-curl -X DELETE http://localhost:8080/api/v1/credits/1
+http://localhost:8080/swagger-ui/index.html#/credit-controller/delete
 
 
 Inversión de Dependencia
